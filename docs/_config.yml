@@ -1,0 +1,23 @@
+title: co-eco
+description: Python implementation of Carrion-i-Silvestre & Kim (2019) quasi-likelihood ratio tests for cointegration, cobreaking, and cotrending with structural breaks
+url: https://merwanroudane.github.io
+baseurl: /coeco
+author: Dr. Merwan Roudane
+email: merwanroudane920@gmail.com
+
+# Theme settings
+remote_theme: pages-themes/minimal@v0.2.0
+
+# Build settings
+markdown: kramdown
+highlighter: rouge
+
+# Exclude from processing
+exclude:
+  - Gemfile
+  - Gemfile.lock
+  - node_modules
+  - vendor
+
+# Social
+github_username: merwanroudane

@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>404 - Page Not Found | co-eco</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --gold-dark: #8b6914;
+            --gold-primary: #c4a035;
+            --gold-light: #e8d48b;
+            --bg-primary: #fffef9;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Outfit', sans-serif;
+            background: var(--bg-primary);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 2rem;
+        }
+        .container { max-width: 500px; }
+        h1 {
+            font-size: 8rem;
+            color: var(--gold-primary);
+            line-height: 1;
+            margin-bottom: 1rem;
+        }
+        h2 {
+            font-size: 1.5rem;
+            color: var(--gold-dark);
+            margin-bottom: 1rem;
+        }
+        p {
+            color: #5c4d33;
+            margin-bottom: 2rem;
+            line-height: 1.6;
+        }
+        a {
+            display: inline-block;
+            padding: 0.75rem 2rem;
+            background: var(--gold-primary);
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: 600;
+            transition: background 0.2s;
+        }
+        a:hover { background: var(--gold-dark); }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>404</h1>
+        <h2>Page Not Found</h2>
+        <p>The page you're looking for doesn't exist or has been moved. Let's get you back to the documentation.</p>
+        <a href="./">← Back to Documentation</a>
+    </div>
+</body>
+</html>

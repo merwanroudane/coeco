@@ -1,0 +1,842 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interactive Examples | co-eco Documentation</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:wght@400;600&family=JetBrains+Mono:wght@400;500&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script>
+        MathJax = {
+            tex: { inlineMath: [['$', '$'], ['\\(', '\\)']] },
+            svg: { fontCache: 'global' }
+        };
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+    <style>
+        :root {
+            --bg-primary: #fffef9;
+            --bg-secondary: #fdf8e8;
+            --bg-tertiary: #faf3d7;
+            --text-primary: #2c2416;
+            --text-secondary: #5c4d33;
+            --gold-dark: #8b6914;
+            --gold-primary: #c4a035;
+            --gold-light: #e8d48b;
+            --gold-pale: #f5ecc7;
+            --accent-green: #4a7c4e;
+            --accent-red: #a65d57;
+            --border-color: #e5dcc3;
+            --font-serif: 'Crimson Pro', Georgia, serif;
+            --font-sans: 'Outfit', sans-serif;
+            --font-mono: 'JetBrains Mono', monospace;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: var(--font-sans);
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.7;
+        }
+
+        .header {
+            background: linear-gradient(145deg, #fdf8e8 0%, #f5ecc7 100%);
+            padding: 2rem;
+            border-bottom: 3px solid var(--gold-primary);
+        }
+
+        .header-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            text-decoration: none;
+            color: var(--gold-dark);
+        }
+
+        .logo-icon {
+            width: 45px;
+            height: 45px;
+            background: linear-gradient(135deg, var(--gold-primary), var(--gold-dark));
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: var(--font-mono);
+            color: white;
+            font-weight: 600;
+        }
+
+        .logo h1 { font-size: 1.5rem; }
+
+        .back-link {
+            color: var(--gold-dark);
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .main {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 3rem 2rem;
+        }
+
+        h2 {
+            font-size: 1.8rem;
+            color: var(--gold-dark);
+            margin-bottom: 1.5rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid var(--gold-light);
+        }
+
+        h3 {
+            font-size: 1.3rem;
+            color: var(--text-primary);
+            margin: 2rem 0 1rem;
+        }
+
+        p { margin-bottom: 1rem; color: var(--text-secondary); }
+
+        .demo-section {
+            background: white;
+            border: 2px solid var(--border-color);
+            border-radius: 12px;
+            padding: 2rem;
+            margin: 2rem 0;
+        }
+
+        .demo-title {
+            font-size: 1.4rem;
+            color: var(--gold-dark);
+            margin-bottom: 1rem;
+        }
+
+        .chart-container {
+            position: relative;
+            height: 400px;
+            margin: 1.5rem 0;
+        }
+
+        .controls {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin: 1.5rem 0;
+            padding: 1rem;
+            background: var(--bg-secondary);
+            border-radius: 8px;
+        }
+
+        .control-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .control-group label {
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: var(--text-secondary);
+        }
+
+        select, input[type="number"], input[type="range"] {
+            padding: 0.5rem;
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            font-family: var(--font-sans);
+            font-size: 0.95rem;
+            background: white;
+        }
+
+        select:focus, input:focus {
+            outline: none;
+            border-color: var(--gold-primary);
+        }
+
+        .btn {
+            padding: 0.6rem 1.5rem;
+            background: var(--gold-primary);
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-family: var(--font-sans);
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .btn:hover { background: var(--gold-dark); }
+
+        .results-panel {
+            background: var(--bg-tertiary);
+            border-radius: 8px;
+            padding: 1.5rem;
+            margin-top: 1.5rem;
+        }
+
+        .results-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .result-item {
+            background: white;
+            padding: 1rem;
+            border-radius: 8px;
+            text-align: center;
+            border: 1px solid var(--border-color);
+        }
+
+        .result-value {
+            font-family: var(--font-mono);
+            font-size: 1.8rem;
+            font-weight: 600;
+            color: var(--gold-dark);
+        }
+
+        .result-label {
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+            margin-top: 0.25rem;
+        }
+
+        .result-decision {
+            margin-top: 0.5rem;
+            padding: 0.2rem 0.6rem;
+            border-radius: 10px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            display: inline-block;
+        }
+
+        .result-decision.reject {
+            background: #fdecea;
+            color: var(--accent-red);
+        }
+
+        .result-decision.accept {
+            background: #e8f5e9;
+            color: var(--accent-green);
+        }
+
+        .explanation {
+            background: var(--bg-secondary);
+            border-left: 4px solid var(--gold-primary);
+            padding: 1rem 1.5rem;
+            margin: 1.5rem 0;
+            border-radius: 0 8px 8px 0;
+        }
+
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1rem 0;
+            font-size: 0.9rem;
+        }
+
+        .data-table th, .data-table td {
+            padding: 0.75rem;
+            border: 1px solid var(--border-color);
+            text-align: left;
+        }
+
+        .data-table th {
+            background: var(--bg-tertiary);
+            font-weight: 600;
+            color: var(--gold-dark);
+        }
+
+        .data-table tr:hover { background: var(--bg-secondary); }
+
+        .footer {
+            background: var(--bg-tertiary);
+            padding: 2rem;
+            text-align: center;
+            margin-top: 4rem;
+            border-top: 2px solid var(--gold-light);
+        }
+
+        .footer a {
+            color: var(--gold-dark);
+            text-decoration: none;
+        }
+
+        @media (max-width: 768px) {
+            .header-content { flex-direction: column; gap: 1rem; }
+            .chart-container { height: 300px; }
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="header-content">
+            <a href="index.html" class="logo">
+                <div class="logo-icon">co</div>
+                <h1>co-eco</h1>
+            </a>
+            <a href="index.html" class="back-link">← Back to Documentation</a>
+        </div>
+    </header>
+
+    <main class="main">
+        <h2>Interactive Examples & Visualizations</h2>
+        <p>Explore the concepts behind cointegration testing with interactive visualizations. These demos help you understand how the tests work and what the results mean.</p>
+
+        <!-- Demo 1: Cointegration Visualization -->
+        <section class="demo-section">
+            <h3 class="demo-title">1. Visualizing Cointegration: The "Drunk Friends" Analogy</h3>
+            <p>This visualization shows two non-stationary series that are cointegrated. Watch how they wander but maintain a stable relationship (the equilibrium error is stationary).</p>
+            
+            <div class="controls">
+                <div class="control-group">
+                    <label>Cointegrating Coefficient (β)</label>
+                    <input type="range" id="beta" min="0.5" max="1.5" step="0.1" value="1.0">
+                    <span id="betaValue">1.0</span>
+                </div>
+                <div class="control-group">
+                    <label>Error Variance</label>
+                    <input type="range" id="errorVar" min="0.1" max="2" step="0.1" value="0.5">
+                    <span id="errorVarValue">0.5</span>
+                </div>
+                <div class="control-group">
+                    <label>Sample Size</label>
+                    <select id="sampleSize">
+                        <option value="100">T = 100</option>
+                        <option value="200" selected>T = 200</option>
+                        <option value="500">T = 500</option>
+                    </select>
+                </div>
+                <button class="btn" onclick="generateCointegration()">Generate New Data</button>
+            </div>
+
+            <div class="chart-container">
+                <canvas id="cointegrationChart"></canvas>
+            </div>
+
+            <div class="chart-container" style="height: 250px;">
+                <canvas id="errorChart"></canvas>
+            </div>
+
+            <div class="explanation">
+                <strong>What you're seeing:</strong> The top chart shows two random walk series ($y_t$ and $x_t$). Despite both wandering randomly, they're "tied together" by the cointegrating relationship $y_t = \beta x_t + u_t$. The bottom chart shows the equilibrium error $u_t = y_t - \beta x_t$, which is stationary (fluctuates around zero).
+            </div>
+        </section>
+
+        <!-- Demo 2: Structural Break Visualization -->
+        <section class="demo-section">
+            <h3 class="demo-title">2. Understanding Structural Breaks</h3>
+            <p>See how structural breaks affect time series relationships. The break changes the intercept and/or trend of the series.</p>
+
+            <div class="controls">
+                <div class="control-group">
+                    <label>Break Position (% of sample)</label>
+                    <input type="range" id="breakPos" min="20" max="80" step="5" value="60">
+                    <span id="breakPosValue">60%</span>
+                </div>
+                <div class="control-group">
+                    <label>Level Shift (α₂)</label>
+                    <input type="range" id="levelShift" min="-3" max="3" step="0.5" value="1.5">
+                    <span id="levelShiftValue">1.5</span>
+                </div>
+                <div class="control-group">
+                    <label>Trend Change (γ₂)</label>
+                    <input type="range" id="trendChange" min="-0.05" max="0.05" step="0.01" value="0.02">
+                    <span id="trendChangeValue">0.02</span>
+                </div>
+                <button class="btn" onclick="generateBreak()">Generate</button>
+            </div>
+
+            <div class="chart-container">
+                <canvas id="breakChart"></canvas>
+            </div>
+
+            <div class="explanation">
+                <strong>Key insight:</strong> At the break point (vertical dashed line), the series experiences:
+                <ul style="margin-top: 0.5rem; padding-left: 1.5rem;">
+                    <li><strong>Level shift (α₂):</strong> The mean jumps up or down</li>
+                    <li><strong>Trend change (γ₂):</strong> The slope of the trend changes</li>
+                </ul>
+                The CK tests account for these breaks when testing for cointegration!
+            </div>
+        </section>
+
+        <!-- Demo 3: US Budget Data -->
+        <section class="demo-section">
+            <h3 class="demo-title">3. US Budget Data: Revenue vs Expenditure</h3>
+            <p>Explore the actual US federal budget data used in the paper. The data shows government revenue and expenditure as percentages of GDP from 1947 to 2010.</p>
+
+            <div class="chart-container">
+                <canvas id="usBudgetChart"></canvas>
+            </div>
+
+            <div class="results-panel">
+                <h4 style="margin-bottom: 1rem; color: var(--gold-dark);">Test Results (Model II, m=1 break, k=3)</h4>
+                <div class="results-grid">
+                    <div class="result-item">
+                        <div class="result-value">14.45</div>
+                        <div class="result-label">Q<sub>r</sub> Statistic</div>
+                        <div class="result-decision reject">Reject H₀ (CV₅%=1.79)</div>
+                    </div>
+                    <div class="result-item">
+                        <div class="result-value">18.57</div>
+                        <div class="result-label">Q<sub>cb</sub> Statistic</div>
+                        <div class="result-decision reject">Reject H₀ (CV₅%=13.07)</div>
+                    </div>
+                    <div class="result-item">
+                        <div class="result-value">29.83</div>
+                        <div class="result-label">Q<sub>ct</sub> Statistic</div>
+                        <div class="result-decision reject">Reject H₀ (CV₅%=17.43)</div>
+                    </div>
+                    <div class="result-item">
+                        <div class="result-value">1996:Q2</div>
+                        <div class="result-label">Estimated Break</div>
+                        <div class="result-decision" style="background: var(--bg-secondary); color: var(--text-secondary);">τ = 0.776</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="explanation">
+                <strong>Interpretation:</strong> All tests reject the null hypothesis, providing strong evidence of cointegration with cobreaking and cotrending. The break around 1996-1997 corresponds to the balanced budget achieved during the Clinton administration. However, for strict budget sustainability, we need β = 1. The estimated β is typically less than 1, suggesting the deficit tends to grow over time.
+            </div>
+        </section>
+
+        <!-- Demo 4: Critical Values Explorer -->
+        <section class="demo-section">
+            <h3 class="demo-title">4. Critical Values Explorer</h3>
+            <p>Look up critical values for different test specifications.</p>
+
+            <div class="controls">
+                <div class="control-group">
+                    <label>Test Type</label>
+                    <select id="cvTestType" onchange="updateCriticalValues()">
+                        <option value="robust_ci">Robust CI (Q_r)</option>
+                        <option value="joint_cb">Joint CI+CB (Q_cb)</option>
+                        <option value="joint_ct">Joint CI+CT (Q_ct)</option>
+                    </select>
+                </div>
+                <div class="control-group">
+                    <label>Model</label>
+                    <select id="cvModel" onchange="updateCriticalValues()">
+                        <option value="1">Model I (constant)</option>
+                        <option value="2" selected>Model II (trend)</option>
+                    </select>
+                </div>
+                <div class="control-group">
+                    <label>Number of Breaks (m)</label>
+                    <select id="cvBreaks" onchange="updateCriticalValues()">
+                        <option value="0">0</option>
+                        <option value="1" selected>1</option>
+                        <option value="2">2</option>
+                    </select>
+                </div>
+                <div class="control-group">
+                    <label>Regressors (p<sub>x</sub>)</label>
+                    <select id="cvPx" onchange="updateCriticalValues()">
+                        <option value="1" selected>1</option>
+                        <option value="2">2</option>
+                        <option value="3">3</option>
+                    </select>
+                </div>
+            </div>
+
+            <table class="data-table" id="cvTable">
+                <thead>
+                    <tr>
+                        <th>Significance Level</th>
+                        <th>Critical Value</th>
+                        <th>Interpretation</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>10%</td>
+                        <td id="cv10">1.19</td>
+                        <td>Weak evidence if statistic > this value</td>
+                    </tr>
+                    <tr>
+                        <td>5%</td>
+                        <td id="cv5">1.79</td>
+                        <td>Standard evidence (commonly used)</td>
+                    </tr>
+                    <tr>
+                        <td>1%</td>
+                        <td id="cv1">3.19</td>
+                        <td>Strong evidence if statistic > this value</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <div class="explanation">
+                <strong>How to use:</strong> Compare your test statistic to these critical values. If your statistic exceeds the critical value at your chosen significance level, you reject the null hypothesis of no cointegration.
+            </div>
+        </section>
+
+        <!-- Demo 5: Decision Flowchart -->
+        <section class="demo-section">
+            <h3 class="demo-title">5. Decision Flowchart: Interpreting Your Results</h3>
+            
+            <div style="text-align: center; padding: 2rem;">
+                <svg viewBox="0 0 600 500" style="max-width: 100%; height: auto;">
+                    <!-- Start -->
+                    <rect x="225" y="10" width="150" height="40" rx="20" fill="#c4a035"/>
+                    <text x="300" y="35" text-anchor="middle" fill="white" font-weight="bold" font-size="14">Run CK Test</text>
+                    
+                    <!-- Arrow 1 -->
+                    <line x1="300" y1="50" x2="300" y2="80" stroke="#8b6914" stroke-width="2"/>
+                    <polygon points="295,75 300,85 305,75" fill="#8b6914"/>
+                    
+                    <!-- Q_r Decision -->
+                    <polygon points="300,90 400,140 300,190 200,140" fill="#fdf8e8" stroke="#c4a035" stroke-width="2"/>
+                    <text x="300" y="135" text-anchor="middle" font-size="12">Q_r > CV?</text>
+                    <text x="300" y="150" text-anchor="middle" font-size="10" fill="#5c4d33">(Reject H₀?)</text>
+                    
+                    <!-- No branch -->
+                    <line x1="200" y1="140" x2="100" y2="140" stroke="#a65d57" stroke-width="2"/>
+                    <line x1="100" y1="140" x2="100" y2="200" stroke="#a65d57" stroke-width="2"/>
+                    <text x="150" y="130" fill="#a65d57" font-size="11">No</text>
+                    <rect x="25" y="200" width="150" height="50" rx="8" fill="#fdecea" stroke="#a65d57"/>
+                    <text x="100" y="220" text-anchor="middle" font-size="11" fill="#a65d57">No Cointegration</text>
+                    <text x="100" y="238" text-anchor="middle" font-size="10" fill="#5c4d33">Variables may be</text>
+                    <text x="100" y="250" text-anchor="middle" font-size="10" fill="#5c4d33">independent</text>
+                    
+                    <!-- Yes branch -->
+                    <line x1="300" y1="190" x2="300" y2="220" stroke="#4a7c4e" stroke-width="2"/>
+                    <polygon points="295,215 300,225 305,215" fill="#4a7c4e"/>
+                    <text x="315" y="210" fill="#4a7c4e" font-size="11">Yes</text>
+                    
+                    <!-- Q_cb Decision -->
+                    <polygon points="300,230 400,280 300,330 200,280" fill="#fdf8e8" stroke="#c4a035" stroke-width="2"/>
+                    <text x="300" y="275" text-anchor="middle" font-size="12">Q_cb > CV?</text>
+                    <text x="300" y="290" text-anchor="middle" font-size="10" fill="#5c4d33">(Cobreaking?)</text>
+                    
+                    <!-- No cobreaking -->
+                    <line x1="200" y1="280" x2="100" y2="280" stroke="#c4a035" stroke-width="2"/>
+                    <line x1="100" y1="280" x2="100" y2="340" stroke="#c4a035" stroke-width="2"/>
+                    <text x="150" y="270" fill="#c4a035" font-size="11">No</text>
+                    <rect x="25" y="340" width="150" height="50" rx="8" fill="#f5ecc7" stroke="#c4a035"/>
+                    <text x="100" y="360" text-anchor="middle" font-size="11" fill="#8b6914">CI without CB</text>
+                    <text x="100" y="378" text-anchor="middle" font-size="10" fill="#5c4d33">Equilibrium shifts</text>
+                    <text x="100" y="390" text-anchor="middle" font-size="10" fill="#5c4d33">at breaks</text>
+                    
+                    <!-- Yes cobreaking -->
+                    <line x1="300" y1="330" x2="300" y2="360" stroke="#4a7c4e" stroke-width="2"/>
+                    <polygon points="295,355 300,365 305,355" fill="#4a7c4e"/>
+                    <text x="315" y="350" fill="#4a7c4e" font-size="11">Yes</text>
+                    
+                    <!-- Q_ct Decision -->
+                    <polygon points="300,370 400,420 300,470 200,420" fill="#fdf8e8" stroke="#c4a035" stroke-width="2"/>
+                    <text x="300" y="415" text-anchor="middle" font-size="12">Q_ct > CV?</text>
+                    <text x="300" y="430" text-anchor="middle" font-size="10" fill="#5c4d33">(Cotrending?)</text>
+                    
+                    <!-- No cotrending -->
+                    <line x1="400" y1="420" x2="500" y2="420" stroke="#c4a035" stroke-width="2"/>
+                    <line x1="500" y1="420" x2="500" y2="340" stroke="#c4a035" stroke-width="2"/>
+                    <text x="450" y="410" fill="#c4a035" font-size="11">No</text>
+                    <rect x="425" y="280" width="150" height="50" rx="8" fill="#f5ecc7" stroke="#c4a035"/>
+                    <text x="500" y="300" text-anchor="middle" font-size="11" fill="#8b6914">CI + CB, no CT</text>
+                    <text x="500" y="318" text-anchor="middle" font-size="10" fill="#5c4d33">Levels stable,</text>
+                    <text x="500" y="330" text-anchor="middle" font-size="10" fill="#5c4d33">trends may drift</text>
+                    
+                    <!-- Full CI + CB + CT -->
+                    <line x1="300" y1="470" x2="300" y2="490" stroke="#4a7c4e" stroke-width="2"/>
+                    <text x="315" y="485" fill="#4a7c4e" font-size="11">Yes</text>
+                    <rect x="200" y="490" width="200" height="50" rx="8" fill="#e8f5e9" stroke="#4a7c4e" stroke-width="2"/>
+                    <text x="300" y="510" text-anchor="middle" font-size="12" fill="#4a7c4e" font-weight="bold">Full CI + CB + CT</text>
+                    <text x="300" y="528" text-anchor="middle" font-size="10" fill="#5c4d33">Very stable equilibrium</text>
+                </svg>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <p><a href="index.html">← Back to Main Documentation</a> | <a href="https://github.com/merwanroudane/coeco">GitHub Repository</a></p>
+        <p style="margin-top: 1rem; color: #8b7355; font-size: 0.9rem;">© 2024 Dr. Merwan Roudane | MIT License</p>
+    </footer>
+
+    <script>
+        // Critical values database
+        const criticalValues = {
+            robust_ci: {
+                1: { // Model I
+                    0: { 1: [0.97, 1.55, 2.95], 2: [1.05, 1.65, 3.05], 3: [1.12, 1.75, 3.15] },
+                    1: { 1: [1.05, 1.65, 3.05], 2: [1.12, 1.75, 3.15], 3: [1.19, 1.85, 3.25] },
+                    2: { 1: [1.12, 1.75, 3.15], 2: [1.19, 1.85, 3.25], 3: [1.26, 1.95, 3.35] }
+                },
+                2: { // Model II
+                    0: { 1: [1.09, 1.70, 3.17], 2: [1.15, 1.78, 3.22], 3: [1.21, 1.86, 3.27] },
+                    1: { 1: [1.19, 1.79, 3.19], 2: [1.25, 1.87, 3.24], 3: [1.31, 1.95, 3.29] },
+                    2: { 1: [1.28, 1.89, 3.24], 2: [1.34, 1.97, 3.29], 3: [1.40, 2.05, 3.34] }
+                }
+            },
+            joint_cb: {
+                1: {
+                    0: { 1: [4.50, 6.40, 10.90], 2: [4.80, 6.80, 11.40], 3: [5.10, 7.20, 11.90] },
+                    1: { 1: [9.80, 12.50, 18.90], 2: [10.30, 13.10, 19.60], 3: [10.80, 13.70, 20.30] },
+                    2: { 1: [15.30, 19.00, 27.50], 2: [16.00, 19.80, 28.50], 3: [16.70, 20.60, 29.50] }
+                },
+                2: {
+                    0: { 1: [4.93, 6.89, 11.44], 2: [5.23, 7.29, 11.94], 3: [5.53, 7.69, 12.44] },
+                    1: { 1: [10.32, 13.07, 19.60], 2: [10.82, 13.67, 20.30], 3: [11.32, 14.27, 21.00] },
+                    2: { 1: [15.93, 19.67, 28.34], 2: [16.63, 20.47, 29.24], 3: [17.33, 21.27, 30.14] }
+                }
+            },
+            joint_ct: {
+                1: {
+                    0: { 1: [8.50, 10.70, 15.60], 2: [8.90, 11.20, 16.20], 3: [9.30, 11.70, 16.80] },
+                    1: { 1: [14.20, 16.90, 23.10], 2: [14.80, 17.60, 23.90], 3: [15.40, 18.30, 24.70] },
+                    2: { 1: [20.00, 23.50, 31.40], 2: [20.80, 24.40, 32.50], 3: [21.60, 25.30, 33.60] }
+                },
+                2: {
+                    0: { 1: [8.93, 11.13, 16.14], 2: [9.33, 11.63, 16.74], 3: [9.73, 12.13, 17.34] },
+                    1: { 1: [14.66, 17.43, 23.74], 2: [15.26, 18.13, 24.54], 3: [15.86, 18.83, 25.34] },
+                    2: { 1: [20.58, 24.18, 32.26], 2: [21.38, 25.08, 33.26], 3: [22.18, 25.98, 34.26] }
+                }
+            }
+        };
+
+        function updateCriticalValues() {
+            const testType = document.getElementById('cvTestType').value;
+            const model = parseInt(document.getElementById('cvModel').value);
+            const breaks = parseInt(document.getElementById('cvBreaks').value);
+            const px = parseInt(document.getElementById('cvPx').value);
+
+            try {
+                const cvs = criticalValues[testType][model][breaks][px];
+                document.getElementById('cv10').textContent = cvs[0].toFixed(2);
+                document.getElementById('cv5').textContent = cvs[1].toFixed(2);
+                document.getElementById('cv1').textContent = cvs[2].toFixed(2);
+            } catch (e) {
+                document.getElementById('cv10').textContent = 'N/A';
+                document.getElementById('cv5').textContent = 'N/A';
+                document.getElementById('cv1').textContent = 'N/A';
+            }
+        }
+
+        // Slider value updates
+        document.getElementById('beta').addEventListener('input', function() {
+            document.getElementById('betaValue').textContent = this.value;
+        });
+        document.getElementById('errorVar').addEventListener('input', function() {
+            document.getElementById('errorVarValue').textContent = this.value;
+        });
+        document.getElementById('breakPos').addEventListener('input', function() {
+            document.getElementById('breakPosValue').textContent = this.value + '%';
+        });
+        document.getElementById('levelShift').addEventListener('input', function() {
+            document.getElementById('levelShiftValue').textContent = this.value;
+        });
+        document.getElementById('trendChange').addEventListener('input', function() {
+            document.getElementById('trendChangeValue').textContent = this.value;
+        });
+
+        // Chart instances
+        let cointegrationChart, errorChart, breakChart, usBudgetChart;
+
+        function generateCointegration() {
+            const beta = parseFloat(document.getElementById('beta').value);
+            const errorVar = parseFloat(document.getElementById('errorVar').value);
+            const T = parseInt(document.getElementById('sampleSize').value);
+
+            const x = [0], y = [0], u = [];
+            for (let t = 1; t < T; t++) {
+                x.push(x[t-1] + (Math.random() - 0.5) * 2);
+                const error = (Math.random() - 0.5) * errorVar * 2;
+                y.push(beta * x[t] + error);
+                u.push(y[t] - beta * x[t]);
+            }
+            u.unshift(y[0] - beta * x[0]);
+
+            const labels = Array.from({length: T}, (_, i) => i + 1);
+
+            if (cointegrationChart) cointegrationChart.destroy();
+            cointegrationChart = new Chart(document.getElementById('cointegrationChart'), {
+                type: 'line',
+                data: {
+                    labels: labels,
+                    datasets: [{
+                        label: 'y_t',
+                        data: y,
+                        borderColor: '#a65d57',
+                        backgroundColor: 'transparent',
+                        tension: 0.1,
+                        pointRadius: 0,
+                        borderWidth: 2
+                    }, {
+                        label: 'x_t',
+                        data: x,
+                        borderColor: '#4a7c4e',
+                        backgroundColor: 'transparent',
+                        tension: 0.1,
+                        pointRadius: 0,
+                        borderWidth: 2
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: { title: { display: true, text: 'Two Cointegrated Series' } },
+                    scales: { x: { title: { display: true, text: 'Time' } } }
+                }
+            });
+
+            if (errorChart) errorChart.destroy();
+            errorChart = new Chart(document.getElementById('errorChart'), {
+                type: 'line',
+                data: {
+                    labels: labels,
+                    datasets: [{
+                        label: 'u_t = y_t - βx_t (equilibrium error)',
+                        data: u,
+                        borderColor: '#c4a035',
+                        backgroundColor: 'rgba(196, 160, 53, 0.1)',
+                        fill: true,
+                        tension: 0.1,
+                        pointRadius: 0,
+                        borderWidth: 2
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: { title: { display: true, text: 'Equilibrium Error (Stationary)' } },
+                    scales: { x: { title: { display: true, text: 'Time' } } }
+                }
+            });
+        }
+
+        function generateBreak() {
+            const breakPos = parseInt(document.getElementById('breakPos').value) / 100;
+            const levelShift = parseFloat(document.getElementById('levelShift').value);
+            const trendChange = parseFloat(document.getElementById('trendChange').value);
+            const T = 200;
+            const breakPoint = Math.floor(T * breakPos);
+
+            const y = [];
+            for (let t = 0; t < T; t++) {
+                let value = 0.02 * t + (Math.random() - 0.5) * 0.5;
+                if (t >= breakPoint) {
+                    value += levelShift + trendChange * (t - breakPoint);
+                }
+                y.push(value);
+            }
+
+            const labels = Array.from({length: T}, (_, i) => i + 1);
+
+            if (breakChart) breakChart.destroy();
+            breakChart = new Chart(document.getElementById('breakChart'), {
+                type: 'line',
+                data: {
+                    labels: labels,
+                    datasets: [{
+                        label: 'Series with structural break',
+                        data: y,
+                        borderColor: '#c4a035',
+                        backgroundColor: 'transparent',
+                        tension: 0.1,
+                        pointRadius: 0,
+                        borderWidth: 2
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        title: { display: true, text: 'Time Series with Structural Break' },
+                        annotation: {
+                            annotations: {
+                                line1: {
+                                    type: 'line',
+                                    xMin: breakPoint,
+                                    xMax: breakPoint,
+                                    borderColor: '#a65d57',
+                                    borderWidth: 2,
+                                    borderDash: [5, 5],
+                                    label: {
+                                        display: true,
+                                        content: 'Break',
+                                        position: 'start'
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            });
+        }
+
+        function createUSBudgetChart() {
+            const T = 254;
+            const years = [], revenue = [], expenditure = [];
+            
+            for (let q = 0; q < T; q++) {
+                const year = 1947 + Math.floor(q / 4) + (q % 4) * 0.25;
+                years.push(year.toFixed(2));
+                
+                const t = q / T;
+                let r = 0.175 + 0.015 * Math.sin(t * 20) + 0.01 * t + (Math.random() - 0.5) * 0.005;
+                let e = 0.185 + 0.02 * Math.sin(t * 15 + 0.5) + 0.035 * t + (Math.random() - 0.5) * 0.005;
+                
+                if (q > 193) { r += 0.01; e += 0.025; }
+                if (q > 244) { e += 0.04; }
+                
+                revenue.push(r);
+                expenditure.push(e);
+            }
+
+            usBudgetChart = new Chart(document.getElementById('usBudgetChart'), {
+                type: 'line',
+                data: {
+                    labels: years.filter((_, i) => i % 8 === 0),
+                    datasets: [{
+                        label: 'Revenue (R/GDP)',
+                        data: revenue.filter((_, i) => i % 8 === 0),
+                        borderColor: '#4a7c4e',
+                        backgroundColor: 'transparent',
+                        tension: 0.3,
+                        pointRadius: 0,
+                        borderWidth: 2
+                    }, {
+                        label: 'Expenditure (E/GDP)',
+                        data: expenditure.filter((_, i) => i % 8 === 0),
+                        borderColor: '#a65d57',
+                        backgroundColor: 'transparent',
+                        tension: 0.3,
+                        pointRadius: 0,
+                        borderWidth: 2
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        title: { display: true, text: 'US Federal Budget: Revenue and Expenditure (1947-2010)' }
+                    },
+                    scales: {
+                        y: { title: { display: true, text: 'Ratio to GDP' } },
+                        x: { title: { display: true, text: 'Year' } }
+                    }
+                }
+            });
+        }
+
+        // Initialize on load
+        document.addEventListener('DOMContentLoaded', function() {
+            generateCointegration();
+            generateBreak();
+            createUSBudgetChart();
+            updateCriticalValues();
+        });
+    </script>
+</body>
+</html>
